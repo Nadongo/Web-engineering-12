@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>User Edit Page</h1>
+    
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Update</button>
+    </form>
+    
+    <br>
+    <a href="{% url 'user_detail' %}">Back</a>
+    <a href="{% url 'user_delete' %}">Delete</a>
+{% endblock %}

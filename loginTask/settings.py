@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'tasks.apps.TasksConfig',
+    'accounts', # <-- New app is correctly added here
 ]
 
 MIDDLEWARE = [
@@ -108,7 +109,7 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/4.0/topics/i18n/
 
-LANGUAGE_CODE = 'ja'
+LANGUAGE_CODE = 'en-us'
 
 TIME_ZONE = 'Asia/Tokyo'
 
@@ -128,3 +129,14 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/4.0/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+
+# --- CUSTOM AUTHENTICATION SETTINGS ---
+
+# Tells Django to use our CustomUser model instead of the default one
+AUTH_USER_MODEL = 'accounts.CustomUser'
+
+# Tells Django where to send users when they login or logout
+LOGIN_REDIRECT_URL = '/'  # <--- Goes to the task list.
+LOGOUT_REDIRECT_URL = '/accounts/login/'  # <--- Goes back to login after logging out
+LOGIN_URL = '/accounts/login/' # <--- Forces logged-out users here if they try to access private pages
